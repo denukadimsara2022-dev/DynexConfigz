@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DYNEX CONFIGZ — Next Level Dynamic Configs</title>
+<meta name="description" content="Gaming-focused VPN configurations for Dialog, Mobitel, Hutch and Airtel in Sri Lanka, plus premium apps. Order on WhatsApp.">
+<meta name="theme-color" content="#2563FF">
+<link rel="icon" href="assets/dynex-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Exo+2:ital,wght@0,800;0,900;1,800;1,900&display=swap">
+<style>
+:root{--navy:#0B1B3F;--blue:#2563FF;--blue2:#1B4DDB;--ink2:#46567A;--ink3:#33436A;--line:#DCE7FC;--soft:#F3F7FF;--ice:#EAF1FF;--green:#0F7A52;--greenbg:#E2F6EC}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+button{font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8FB4FF;outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--blue2)}
+.h2{font-size:42px;letter-spacing:-.03em;line-height:1.1;font-weight:800}
+.lead{font-size:17px;line-height:1.6;color:var(--ink2)}
+section{padding:84px 0 20px}
+.sec-head{display:flex;flex-direction:column;gap:12px;max-width:660px;margin-bottom:36px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:800;letter-spacing:.06em;border-radius:14px;padding:16px 28px;font-size:14px;transition:transform .18s,box-shadow .18s,background .18s;text-align:center}
+.btn-p{background:linear-gradient(135deg,#3A74FF,#1B4DDB);color:#fff;box-shadow:0 12px 28px rgba(37,99,255,.32);position:relative;overflow:hidden}
+.btn-p::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(37,99,255,.4)}
+.btn-s{background:#fff;color:var(--blue2);border:1.5px solid #BFD3FF}
+.btn-s:hover{background:var(--ice);transform:translateY(-2px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(220,231,252,.8)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo img{height:38px;width:auto}
+.links{display:flex;align-items:center;gap:2px}
+.links a{color:var(--ink3);font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:10px;transition:background .15s,color .15s}
+.links a:hover{background:var(--ice);color:var(--blue2)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.nav-cta .btn{padding:11px 18px;font-size:13.5px;letter-spacing:.03em;white-space:nowrap}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center}
+
+/* hero */
+.hero{position:relative;padding:48px 0 90px;background:linear-gradient(180deg,#EEF4FF 0%,#fff 100%);overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+.blob.a{width:460px;height:460px;background:#9CC0FF;left:-120px;top:-80px;animation:drift 16s ease-in-out infinite alternate}
+.blob.b{width:420px;height:420px;background:#C6D9FF;right:-100px;top:120px;animation:drift 20s ease-in-out -6s infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.12)}}
+.dots{position:absolute;inset:0;pointer-events:none}
+.dots i{position:absolute;border-radius:50%;background:#2563FF;opacity:.18;animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-120px)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:#fff;border:1px solid #D5E3FF;box-shadow:0 6px 18px rgba(37,99,255,.1);width:fit-content}
+.pill img{height:26px;width:auto;border-radius:6px}
+.pill b{font-size:13px;letter-spacing:.2em}
+h1.hero-h{font-size:64px;line-height:1.04;letter-spacing:-.035em;font-weight:800;margin-top:22px}
+.grad{background:linear-gradient(100deg,#2F6BFF,#1230C0 60%,#00A3FF);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:gradmove 6s ease-in-out infinite alternate}
+@keyframes gradmove{to{background-position:100% 0}}
+.hero p.lead{font-size:19px;max-width:520px;margin-top:22px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;align-items:center;margin-top:34px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}
+.stat span{font-size:14px;color:var(--ink2);font-weight:500}
+.stat b span{font-size:inherit;color:inherit;font-weight:inherit}
+.vsep{width:1px;height:40px;background:#D5E3FF}
+.visual{position:relative;height:520px;max-width:560px;width:100%;margin:0 auto}
+.glow{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#C9DCFF 0%,#E4EDFF 45%,rgba(255,255,255,0) 72%)}
+.rings{position:absolute;inset:0}
+.spin{animation:spin 48s linear infinite;transform-origin:50% 50%}
+.spin-r{animation:spin 64s linear infinite reverse;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gcard-pos{position:absolute;left:50%;top:50%;width:320px;transform:translate(-50%,-50%)}
+.gcard{background:rgba(255,255,255,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #fff;border-radius:26px;padding:22px;box-shadow:0 30px 70px rgba(25,70,190,.22),inset 0 1px 0 #fff;display:flex;flex-direction:column;gap:16px;animation:float 6s ease-in-out infinite}
+.gtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gtop img{height:30px;border-radius:6px}
+.ok{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--greenbg);color:var(--green);font-size:12px;font-weight:700}
+.ok i{width:7px;height:7px;border-radius:50%;background:#14A36B;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.gbig{font-size:29px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sub{font-size:14px;color:var(--ink2);font-weight:500}
+.bar{height:10px;border-radius:99px;background:#E1EBFF;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4C8DFF,#1D45D6);width:68%;animation:barpulse 4s ease-in-out infinite alternate}
+@keyframes barpulse{from{width:62%}to{width:76%}}
+.mini{display:flex;gap:10px}
+.mini div{flex:1;background:#F0F5FF;border-radius:14px;padding:10px 12px;font-size:12px;color:var(--ink2);font-weight:600}
+.mini b{display:block;font-size:16px;color:var(--navy)}
+.chip{position:absolute;background:rgba(255,255,255,.92);border:1px solid #fff;border-radius:18px;padding:10px 14px;box-shadow:0 14px 30px rgba(25,70,190,.16);display:flex;align-items:center;justify-content:center}
+.chip img{height:34px;width:auto;max-width:110px}
+.c1{left:0;top:50px;animation:float 6s ease-in-out infinite}
+.c2{right:0;top:110px;animation:float 7.5s ease-in-out -2s infinite}
+.c3{left:4px;bottom:56px;animation:float 6.8s ease-in-out -4s infinite}
+.c4{right:14px;bottom:28px;animation:float 7s ease-in-out -1s infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;overflow:hidden;padding:22px 0}
+.track{display:flex;gap:70px;width:max-content;animation:scroll 28s linear infinite}
+.track img{height:40px;width:auto;opacity:.9;filter:saturate(1.05)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* tabs */
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:16px;background:#EEF4FF;border:1px solid #D5E3FF}
+.tab{border:0;cursor:pointer;font-weight:700;font-size:14px;padding:12px 20px;border-radius:12px;background:transparent;color:var(--ink3);transition:all .2s}
+.tab.on{background:var(--blue);color:#fff;box-shadow:0 6px 14px rgba(37,99,255,.28)}
+.pk-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.grid{display:grid;gap:22px}
+.g-pk{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(20,60,160,.06);transition:transform .25s,box-shadow .25s}
+.lift:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(20,60,160,.15)}
+.pk{padding:24px;display:flex;flex-direction:column;gap:16px}
+.pk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.isp-chip{height:44px;min-width:72px;padding:6px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.isp-chip img{height:30px;width:auto;max-width:90px}
+.tag{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--ice);color:var(--blue2);white-space:nowrap}
+.pk h3{font-size:21px;letter-spacing:-.02em;line-height:1.2;font-weight:800}
+.pk p{font-size:14.5px;line-height:1.55;color:var(--ink2)}
+.price{display:flex;align-items:baseline;gap:6px;margin-top:auto}
+.price small{font-size:13px;color:var(--ink2);font-weight:600}
+.price b{font-size:28px;letter-spacing:-.02em}
+.plans{margin-top:30px;border-radius:24px;padding:28px 32px;background:linear-gradient(120deg,#EEF4FF,#F8FBFF);border:1px solid #D5E3FF;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.plans h4{margin:0 0 6px;font-size:20px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:9px 16px;border-radius:12px;background:#fff;border:1px solid #CFE0FF;font-weight:700;font-size:14px}
+.chips span.hl{background:var(--blue);color:#fff;border-color:var(--blue)}
+.plans small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--ink2);margin-bottom:8px}
+
+/* order wizard */
+.order{padding:0;overflow:hidden}
+.stepper{display:flex;flex-wrap:wrap;gap:8px;padding:22px 28px;background:var(--soft);border-bottom:1px solid var(--line)}
+.st{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--ink2);padding:6px 12px 6px 6px;border-radius:999px}
+.st i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid #BFD3FF;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--blue2)}
+.st.on{color:var(--navy);background:#fff;box-shadow:0 4px 12px rgba(20,60,160,.08)}
+.st.on i{background:var(--blue);color:#fff;border-color:var(--blue)}
+.st.done i{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{padding:32px 28px;display:none;animation:fadein .35s ease}
+.panel.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lbl{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--ink3);margin:0 0 12px;display:block}
+.isp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:28px}
+.isp-btn{cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--ink3);transition:all .2s}
+.isp-btn img{height:44px;width:auto;max-width:110px}
+.isp-btn:hover{border-color:#9FBEFF;transform:translateY(-3px)}
+.isp-btn.on{border-color:var(--blue);background:var(--ice);box-shadow:0 10px 22px rgba(37,99,255,.18)}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.opt{cursor:pointer;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;transition:all .2s}
+.opt b{font-size:15.5px}
+.opt span{font-size:12.5px;color:var(--ink2);font-weight:600}
+.opt:hover{border-color:#9FBEFF}
+.opt.on{border-color:var(--blue);background:var(--ice)}
+.pill-opt{cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 20px;font-weight:700;font-size:14.5px;color:var(--ink3);transition:all .2s}
+.pill-opt.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.fld{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.fld label{font-size:13.5px;font-weight:700;color:var(--ink3)}
+.inp{width:100%;padding:14px 16px;border-radius:13px;border:1.5px solid #CFDDFA;background:#fff;font-family:inherit;font-size:15px;color:var(--navy)}
+.inp:focus{border-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.err{color:#B42318;font-size:13.5px;font-weight:600;min-height:20px;margin:6px 0 0}
+.nav-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.review{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.review div{display:flex;justify-content:space-between;gap:14px;padding:14px 18px;border-bottom:1px solid #E8EFFC;font-size:14.5px}
+.review div:last-child{border-bottom:0}
+.review span{color:var(--ink2)}
+.review b{text-align:right}
+.done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 0}
+.done .tick{width:72px;height:72px;border-radius:50%;background:var(--greenbg);display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.refbox{font-weight:800;font-size:22px;letter-spacing:.06em;color:var(--blue2);background:var(--ice);padding:10px 22px;border-radius:14px}
+.track-card{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:22px 26px;border-radius:20px;background:var(--soft);border:1px solid var(--line)}
+
+/* features */
+.g-ft{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.ft{padding:28px;display:flex;gap:18px;align-items:flex-start}
+.ico{flex:none;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#EAF1FF,#D4E3FF);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.ft:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.ft h3{font-size:19px;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.ft p{font-size:14.5px;line-height:1.6;color:var(--ink2)}
+
+/* apps */
+.g-app{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.app{padding:24px;display:flex;flex-direction:column;gap:14px}
+.app-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.alogo{width:56px;height:56px;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(20,60,160,.08)}
+.alogo img{width:30px;height:30px}
+.alogo.letter{border:0;color:#fff;font-weight:800;font-size:22px;background:linear-gradient(135deg,#4C8DFF,#1536C9)}
+.app h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.meta{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink2);line-height:1.5}
+.meta b{color:var(--navy)}
+.perks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--ink3);font-weight:600}
+.perks li::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563FF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/contain no-repeat}
+.app-bot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.app-bot b{font-size:25px;letter-spacing:-.02em}
+.stock{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.stock.in{background:var(--greenbg);color:var(--green)}
+.stock.low{background:#FFF1CC;color:#7A5200}
+.stock.out{background:#ECF0F8;color:var(--ink2)}
+.app .btn{padding:11px 18px;font-size:13px;letter-spacing:.04em}
+
+/* about / cta / footer */
+.g-team{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tm{padding:26px;display:flex;align-items:center;gap:18px;background:linear-gradient(160deg,#F6F9FF,#fff)}
+.av{flex:none;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#5B9BFF,#1536C9);color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}
+.tm b{font-size:18px;display:block}
+.tm small{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--blue2)}
+.tm a{display:block;margin-top:6px;font-size:14px;font-weight:700;color:var(--ink3);text-decoration:underline}
+.cta{margin:56px 0 72px;border-radius:32px;padding:56px 48px;background:radial-gradient(circle at 85% 20%,#5B9BFF 0%,rgba(91,155,255,0) 45%),linear-gradient(135deg,#2563FF,#112FB8);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px;box-shadow:0 30px 60px rgba(25,70,190,.3);color:#fff}
+.cta h2{font-size:38px;letter-spacing:-.03em;line-height:1.12;font-weight:800}
+.cta p{font-size:17px;line-height:1.6;color:#E3ECFF;margin-top:10px;max-width:520px}
+.cta .btn.w{background:#fff;color:#1230C0}
+.cta .btn.o{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+footer{border-top:1px solid var(--line);background:var(--soft);padding:30px 0}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--ink2)}
+footer img{height:30px;width:auto}
+footer nav{display:flex;gap:18px;font-weight:700;color:var(--ink3)}
+
+/* login */
+.v-login{min-height:100vh;display:flex;background:var(--soft)}
+.brand-panel{flex:1 1 46%;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 10%,#5B9BFF 0%,rgba(91,155,255,0) 45%),linear-gradient(150deg,#2563FF,#0F2AA8);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.brand-panel .lg{background:#fff;border-radius:16px;padding:10px 16px;width:fit-content}
+.brand-panel .lg img{height:34px}
+.brand-panel h1{font-size:46px;line-height:1.08;letter-spacing:-.03em;font-weight:800;position:relative}
+.brand-panel p{font-size:17px;line-height:1.6;color:#DCE8FF;max-width:440px;margin-top:18px;position:relative}
+.ticks{display:flex;flex-direction:column;gap:12px;margin-top:22px;font-weight:600;position:relative}
+.ticks div::before{content:"✓";display:inline-flex;width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.18);align-items:center;justify-content:center;margin-right:12px;font-size:13px}
+.brand-panel svg{position:absolute;right:-200px;bottom:-200px;opacity:.5;width:640px;height:640px}
+.form-side{flex:1 1 54%;display:flex;align-items:center;justify-content:center;padding:40px 22px}
+.fcard{width:100%;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:0 24px 60px rgba(20,60,160,.12)}
+.fcard h2{font-size:28px;letter-spacing:-.02em;font-weight:800;margin:22px 0 6px}
+.fcard .tabs{display:flex}
+.fcard .tab{flex:1}
+
+/* dashboard */
+.v-dash{min-height:100vh;display:flex;background:var(--soft)}
+.side{flex:0 0 270px;background:#fff;border-right:1px solid var(--line);padding:26px 20px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh}
+.side img.l{height:34px;width:auto;align-self:flex-start;margin-left:6px}
+.sl{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-weight:600;font-size:15px;color:var(--ink3)}
+.sl:hover,.sl.on{background:var(--ice);color:var(--blue2)}
+.sl svg{width:20px;height:20px}
+.buybox{margin-top:auto;background:linear-gradient(135deg,#2563FF,#112FB8);border-radius:18px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:10px}
+.buybox a{background:#fff;color:#1230C0;text-align:center;padding:11px;border-radius:11px;font-weight:800;font-size:13px;letter-spacing:.05em}
+.main{flex:1;min-width:0;padding:34px 40px 56px;display:flex;flex-direction:column;gap:26px}
+.main h1{font-size:32px;letter-spacing:-.03em;font-weight:800}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.sc{padding:22px;display:flex;flex-direction:column;gap:6px}
+.sc small{font-size:13px;font-weight:700;color:var(--ink2)}
+.sc b{font-size:34px;letter-spacing:-.03em}
+.two-col{display:flex;flex-wrap:wrap;gap:20px}
+.pad{padding:28px}
+.ring{position:relative;width:150px;height:150px;flex:none}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bars{display:flex;align-items:flex-end;gap:12px;height:130px;border-top:1px solid #E8EFFC;padding-top:12px;margin-top:22px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%;font-size:12px;font-weight:600;color:var(--ink2)}
+.bars i{display:block;width:100%;max-width:44px;border-radius:8px 8px 4px 4px;background:#C9DAFF;transform-origin:bottom;animation:grow .9s ease both}
+.bars .last i{background:linear-gradient(180deg,#4C8DFF,#1D45D6)}
+@keyframes grow{from{transform:scaleY(0)}}
+.kv{display:flex;flex-direction:column;gap:13px;font-size:14.5px;margin:18px 0}
+.kv div{display:flex;justify-content:space-between;gap:12px}
+.kv span{color:var(--ink2)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;min-width:700px}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.1em;font-weight:800;color:var(--ink2);padding:14px 18px;background:var(--soft);border-bottom:1px solid var(--line)}
+.tbl td{padding:15px 18px;border-bottom:1px solid #E8EFFC}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:800;color:var(--blue2)}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:800;font-size:12.5px}
+.b-act{background:var(--greenbg);color:var(--green)}
+.b-exp{background:#ECF0F8;color:var(--ink2)}
+.b-pen{background:#FFF1CC;color:#7A5200}
+.scroll-x{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+
+
+/* ===== v2 additions ===== */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+h1.hero-h{font-family:'Exo 2','Plus Jakarta Sans',sans-serif;font-weight:900;font-size:60px;line-height:1.02;letter-spacing:-.005em;text-transform:uppercase;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.h-top{color:#0A0F1F;position:relative}
+.h-top::after{content:"";position:absolute;left:0;bottom:-3px;height:5px;width:0;border-radius:4px;background:linear-gradient(90deg,#00CFFF,#0A4BFF);animation:underline 1.2s .5s ease forwards}
+@keyframes underline{to{width:100%}}
+.h-pill{display:inline-block;transform:skewX(-9deg);border-radius:16px;padding:6px 30px 8px 22px;background:linear-gradient(100deg,#0328B8,#0069FF 55%,#00CCFF);background-size:200% 100%;animation:gradmove 5s ease-in-out infinite alternate;box-shadow:0 16px 34px rgba(0,90,255,.35);position:relative;overflow:hidden}
+.h-pill::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:shine 3.8s ease-in-out infinite}
+.h-pill span{display:block;transform:skewX(9deg);font-style:italic;font-size:.8em;color:#fff;white-space:nowrap}
+.typer{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:11px 20px 11px 16px;border-radius:16px;background:#fff;border:1px solid #D5E3FF;box-shadow:0 10px 26px rgba(37,99,255,.14);font-family:'Exo 2',sans-serif;font-weight:800;font-size:22px;color:var(--blue2);min-width:290px}
+.wifi{color:#14A36B;flex:none}
+.wifi .w1{animation:wv 1.6s ease-in-out infinite}.wifi .w2{animation:wv 1.6s .25s ease-in-out infinite}.wifi .w3{animation:wv 1.6s .5s ease-in-out infinite}
+@keyframes wv{0%,100%{opacity:.25}40%{opacity:1}}
+.caret{width:3px;height:26px;border-radius:2px;background:var(--blue);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{margin-top:20px}
+.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.wave{position:relative;display:block;width:100%;height:60px;margin-top:-60px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#00CFFF,#2563FF,#1230C0);box-shadow:0 0 10px rgba(37,99,255,.6)}
+.eyebrow{position:relative;display:inline-block;width:fit-content}
+.eyebrow::after{content:"";display:block;height:3px;width:0;margin-top:8px;border-radius:3px;background:linear-gradient(90deg,#2563FF,#00CFFF);transition:width .9s .3s ease}
+.in .eyebrow::after{width:56px}
+.ico{position:relative}
+.ico::after{content:"";position:absolute;inset:0;border-radius:16px;border:2px solid #7FA8FF;animation:ping 2.6s ease-out infinite;opacity:0}
+@keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.5);opacity:0}}
+.pk{position:relative;border:2px solid var(--cl,#DCE7FC);overflow:hidden}
+.pk::before,.app::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(37,99,255,.10),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+.pk:hover::before,.app:hover::before{opacity:1}
+.pk::after{content:"";position:absolute;inset:0;border-radius:20px;padding:2px;pointer-events:none;background:conic-gradient(from var(--ang),var(--c,#2563FF) 0deg,transparent 70deg,transparent 290deg,var(--c,#2563FF) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:angspin 5s linear infinite}
+@keyframes angspin{to{--ang:360deg}}
+.pk .isp-chip{border-color:var(--cl)}
+.pk .tag{background:var(--cl);color:#0B1B3F}
+.app{position:relative;overflow:hidden}
+.isp-filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.fbtn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--ink3);transition:all .2s}
+.fbtn img{height:22px;width:auto;max-width:56px}
+.fbtn:hover{transform:translateY(-2px);border-color:var(--c,#9FBEFF)}
+.fbtn.on{border-color:var(--c,var(--blue));box-shadow:0 8px 18px rgba(20,60,160,.12);color:var(--navy)}
+.fbtn[data-f="all"].on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:12px;flex-direction:row-reverse}
+.wa-btn{position:relative;width:64px;height:64px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(18,140,70,.45);transition:transform .2s}
+.wa-btn:hover{transform:scale(1.08) rotate(-6deg)}
+.wa-btn svg{width:34px;height:34px;fill:#fff}
+.wa-btn::before,.wa-btn::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waping 2.4s ease-out infinite}
+.wa-btn::after{animation-delay:1.2s}
+@keyframes waping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.wa-tip{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:16px;padding:10px 16px;font-weight:700;font-size:14px;box-shadow:0 14px 30px rgba(20,60,160,.18);animation:tipin .5s 1.5s ease both;white-space:nowrap}
+.wa-tip small{display:block;font-weight:600;color:var(--ink2);font-size:12px}
+@keyframes tipin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media (max-width:980px){h1.hero-h{font-size:46px}}
+@media (max-width:640px){.wa-tip{display:none}.wa-float{right:16px;bottom:16px}h1.hero-h{font-size:36px}.typer{font-size:18px;min-width:0}}
+@media (prefers-reduced-motion:reduce){.h-top::after{width:100%}.eyebrow::after{width:56px}.tilt{transform:none}}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+
+@media (max-width:980px){
+.hero-grid{grid-template-columns:1fr}
+h1.hero-h{font-size:48px}
+.links,.nav-cta .hide-m{display:none}
+.burger{display:flex}
+.links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;padding:12px 24px 20px;border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(20,60,160,.1)}
+.h2{font-size:34px}
+.v-login,.v-dash{flex-direction:column}
+.brand-panel{min-height:380px}
+.side{position:static;height:auto;flex:none;flex-direction:row;flex-wrap:wrap;align-items:center}
+.buybox{display:none}
+}
+@media (max-width:640px){
+.wrap{padding:0 20px}
+section{padding-top:64px}
+h1.hero-h{font-size:40px}
+.two{grid-template-columns:1fr}
+.visual{height:460px}
+.chip img{height:26px}
+.cta{padding:36px 26px}
+.cta h2{font-size:30px}
+.main{padding:26px 18px}
+.panel{padding:24px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div id="progress"></div>
+<div class="wa-float"><a class="wa-btn" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp 0726039810"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><div class="wa-tip">Chat with us on WhatsApp<small>0726039810</small></div></div>
+
+<!-- ============ HOME VIEW ============ -->
+<div id="view-home">
+<header class="nav">
+<div class="wrap">
+<a class="logo" href="#home" aria-label="DYNEX CONFIGZ home"><img src="assets/dynex-logo.png" alt="DYNEX CONFIGZ"></a>
+<nav class="links" id="links" aria-label="Main">
+<a href="#home">Home</a><a href="#packages">VPN Packages</a><a href="#buy">Order VPN</a><a href="#features">Features</a><a href="#services">Premium Apps</a><a href="#about">About Us</a>
+</nav>
+<div class="nav-cta">
+<a class="btn btn-s hide-m" href="#login">Login</a>
+<a class="btn btn-p" href="#buy">Buy VPN</a>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1B3F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+</div>
+</header>
+
+<main id="home">
+<div class="hero">
+<div class="blob a"></div><div class="blob b"></div>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<div class="wrap hero-grid">
+<div>
+<div class="pill rv"><img src="assets/dynex-mark.png" alt=""><b>DYNEX CONFIGZ</b></div>
+<h1 class="hero-h rv d1"><span class="h-top">Next Level</span><span class="h-pill"><span>Dynamic Configs</span></span></h1>
+<div class="typer rv d2" aria-live="polite"><svg class="wifi" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="w3" d="M2 8.8a15 15 0 0 1 20 0"/><path class="w2" d="M5.5 12.5a10 10 0 0 1 13 0"/><path class="w1" d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor" stroke="none"/></svg><span id="typed">Internet Connected</span><span class="caret"></span></div>
+<p class="lead rv d2">Gaming-focused VPN configurations, flexible packages and friendly WhatsApp support for your online needs.</p>
+<div class="hero-btns rv d3">
+<a class="btn btn-p" href="#buy">BUY VPN</a>
+<a class="btn btn-s" href="#login">CHECK USAGE</a>
+</div>
+<div class="stats rv d3">
+<div class="stat"><b><span data-count="1000">1000</span>+</b><span>Trusted users</span></div>
+<div class="vsep"></div>
+<div class="stat"><b>4 ISPs</b><span>Dialog · Mobitel · Hutch · Airtel</span></div>
+</div>
+</div>
+<div class="visual rv d2" aria-hidden="true">
+<div class="glow"></div>
+<svg class="rings" viewBox="0 0 540 520"><g class="spin"><circle cx="270" cy="260" r="220" fill="none" stroke="#9FBEFF" stroke-width="1.5" stroke-dasharray="4 10"/></g><g class="spin-r"><circle cx="270" cy="260" r="165" fill="none" stroke="#C3D6FF" stroke-width="1.5"/><circle cx="270" cy="95" r="6" fill="#2563FF"/><circle cx="435" cy="260" r="4" fill="#7FA8FF"/></g></svg>
+<div class="gcard-pos"><div class="tilt"><div class="gcard">
+<div class="gtop"><img src="assets/dynex-mark.png" alt=""><span class="ok"><i></i>Connected</span></div>
+<div><div class="gbig">No Speed Limit</div><div class="sub">NetMod · VLESS · Dialog Router Zoom</div></div>
+<div><div class="sub" style="display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600"><span>Data plan</span><span>200 GB</span></div><div class="bar"><i></i></div></div>
+<div class="mini"><div>Validity<b>30 days</b></div><div>Support<b>WhatsApp</b></div></div>
+</div></div></div>
+<div class="chip c1"><img src="assets/isp/dialog.png" alt="Dialog"></div>
+<div class="chip c2"><img src="assets/isp/mobitel.png" alt="Mobitel"></div>
+<div class="chip c3"><img src="assets/isp/hutch.png" alt="Hutch"></div>
+<div class="chip c4"><img src="assets/isp/airtel.png" alt="Airtel"></div>
+</div>
+</div>
+</div>
+
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 80 480 0 720 40 S1200 80 1440 30 V80 H0Z" fill="#fff"/></svg>
+
+<!-- PACKAGES -->
+<section id="packages"><div class="wrap">
+<div class="pk-head">
+<div class="sec-head rv" style="margin:0"><span class="eyebrow">OUR VPN PACKAGES</span><h2 class="h2">Pick your ISP, pick your package.</h2><p class="lead">Select a package and continue to the order form. Choose data and validity there.</p></div>
+<div class="tabs rv" role="tablist"><button class="tab on" id="tab-free" role="tab">⚡ No Speed Limit</button><button class="tab" id="tab-capped" role="tab">🚀 Speed Capped</button></div>
+</div>
+<div class="isp-filter rv" id="isp-filter" role="group" aria-label="Filter by ISP"></div>
+<div class="grid g-pk" id="pk-grid"></div>
+<div class="plans rv">
+<div><h4>Flexible plans</h4><p class="lead" style="font-size:15px;max-width:340px">Choose data and validity that fits how you use the internet.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:28px">
+<div><small>DATA</small><div class="chips"><span>100 GB</span><span>200 GB</span><span>300 GB</span><span class="hl">Unlimited</span></div></div>
+<div><small>VALIDITY</small><div class="chips"><span>30 days</span><span>60 days</span><span>90 days</span></div></div>
+</div>
+</div>
+</div></section>
+
+<!-- ORDER -->
+<section id="buy"><div class="wrap">
+<div class="sec-head rv"><span class="eyebrow">VPN ORDER FORM</span><h2 class="h2">Order in four easy steps.</h2><p class="lead">Choose your data, validity and payment method. No account needed.</p></div>
+<div class="card order rv" id="order-card">
+<div class="stepper" id="stepper">
+<div class="st on"><i>1</i>Package</div><div class="st"><i>2</i>Plan</div><div class="st"><i>3</i>Your details</div><div class="st"><i>4</i>Review</div>
+</div>
+
+<div class="panel on" data-step="1">
+<span class="lbl">1. YOUR ISP</span>
+<div class="isp-grid" id="isp-grid"></div>
+<span class="lbl">2. VPN PACKAGE</span>
+<div class="opt-grid" id="pkg-opts"></div>
+<p class="err" id="err1"></p>
+<div class="nav-row"><span></span><button class="btn btn-p" data-next>CONTINUE</button></div>
+</div>
+
+<div class="panel" data-step="2">
+<span class="lbl">DATA</span>
+<div class="row" id="data-opts"></div>
+<span class="lbl">VALIDITY</span>
+<div class="row" id="days-opts"></div>
+<span class="lbl">PAYMENT METHOD</span>
+<div class="row" id="pay-opts"></div>
+<div class="nav-row"><button class="btn btn-s" data-back>BACK</button><button class="btn btn-p" data-next>CONTINUE</button></div>
+</div>
+
+<div class="panel" data-step="3">
+<div class="two">
+<div class="fld"><label for="o-name">Your name</label><input class="inp" id="o-name" autocomplete="name" placeholder="Your name"></div>
+<div class="fld"><label for="o-wa">WhatsApp number</label><input class="inp" id="o-wa" inputmode="tel" autocomplete="tel" placeholder="07X XXX XXXX"></div>
+</div>
+<div class="fld"><label for="o-note">Note (optional)</label><textarea class="inp" id="o-note" rows="3" placeholder="Anything we should know about your order?"></textarea></div>
+<p class="err" id="err3"></p>
+<div class="nav-row"><button class="btn btn-s" data-back>BACK</button><button class="btn btn-p" data-next>REVIEW ORDER</button></div>
+</div>
+
+<div class="panel" data-step="4">
+<div class="review" id="review"></div>
+<p class="lead" style="font-size:14px;margin-top:16px">Your order is sent to our team on WhatsApp. Every payment is checked by our team before your VPN account is created.</p>
+<div class="nav-row"><button class="btn btn-s" data-back>BACK</button><button class="btn btn-p" id="place">PLACE ORDER</button></div>
+</div>
+
+<div class="panel" data-step="5">
+<div class="done">
+<div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0F7A52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+<h3 style="font-size:26px;font-weight:800;letter-spacing:-.02em">Order created</h3>
+<div class="refbox" id="refbox">DX-00000</div>
+<p class="lead" style="max-width:460px;font-size:15px">Tap the button below to send your order to our team on WhatsApp. We will verify your payment and deliver your config privately.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+<a class="btn btn-p" id="wa-send" href="#" target="_blank" rel="noopener">SEND ON WHATSAPP</a>
+<a class="btn btn-s" href="#dashboard">VIEW MY ORDERS</a>
+<button class="btn btn-s" id="new-order">NEW ORDER</button>
+</div>
+</div>
+</div>
+</div>
+<div class="track-card rv"><div><b style="font-size:17px">Already ordered?</b><div class="sub" style="margin-top:4px">Track your order status any time.</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-s" id="track-link" href="https://dynexconfigz.com/order/status" target="_blank" rel="noopener">TRACK YOUR ORDER</a><a class="btn btn-p" href="#dashboard">CHECK USAGE</a></div></div>
+</div></section>
+
+<!-- FEATURES -->
+<section id="features"><div class="wrap">
+<div class="sec-head rv"><span class="eyebrow">OUR PROOFS &amp; FEATURES</span><h2 class="h2">Trusted by 1000+ users. Here is why they stay.</h2></div>
+<div class="grid g-ft" id="ft-grid"></div>
+</div></section>
+
+<!-- APPS -->
+<section id="services"><div class="wrap">
+<div class="sec-head rv"><span class="eyebrow">OUR PREMIUM APP SERVICES</span><h2 class="h2">Premium apps at low prices, with warranty.</h2><p class="lead">Activated on your own account. Order directly on WhatsApp.</p></div>
+<div class="grid g-app" id="app-grid"></div>
+</div></section>
+
+<!-- ABOUT -->
+<section id="about"><div class="wrap">
+<div class="sec-head rv"><span class="eyebrow">ABOUT US</span><h2 class="h2">The DYNEX CONFIGZ team.</h2></div>
+<div class="grid g-team" id="team-grid"></div>
+<div class="cta rv">
+<div><h2>Need help? Chat with us.</h2><p>Questions about packages, payments or setup? Our team answers on WhatsApp.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn w" id="cta-wa" href="#" target="_blank" rel="noopener">CONTACT ON WHATSAPP</a><a class="btn o" href="#dashboard">CHECK USAGE</a></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<img src="assets/dynex-logo.png" alt="DYNEX CONFIGZ">
+<span>© <span id="yr">2026</span> DYNEX CONFIGZ — Next Level Dynamic Configzs</span>
+<nav><a href="https://dynexconfigz.com/order/status" target="_blank" rel="noopener">Track your order</a><a id="foot-wa" href="#" target="_blank" rel="noopener">WhatsApp support</a></nav>
+</div></footer>
+</div>
+
+<!-- ============ LOGIN VIEW ============ -->
+<div id="view-login" class="v-login" hidden>
+<div class="brand-panel">
+<svg viewBox="0 0 600 600" aria-hidden="true"><g class="spin"><circle cx="300" cy="300" r="280" fill="none" stroke="#fff" stroke-opacity=".4" stroke-dasharray="4 12"/><circle cx="300" cy="300" r="200" fill="none" stroke="#fff" stroke-opacity=".3"/><circle cx="300" cy="20" r="7" fill="#fff"/></g></svg>
+<a class="lg" href="#home" aria-label="Back to home"><img src="assets/dynex-logo.png" alt="DYNEX CONFIGZ"></a>
+<div><h1>Your VPN, always in view.</h1><p>Log in to see your orders, track data usage and check when your plan expires.</p>
+<div class="ticks"><div>My VPN orders</div><div>Usage tracking</div><div>Subscription status</div></div></div>
+<span style="position:relative;font-size:13.5px;color:#CFE0FF">Trusted by 1000+ users</span>
+</div>
+<div class="form-side"><div class="fcard">
+<div class="tabs"><button class="tab on" id="lt-login">Login</button><button class="tab" id="lt-reg">Register</button></div>
+<h2 id="l-h">Welcome back</h2><p class="sub" id="l-s" style="margin-bottom:22px">Log in to view your orders and usage.</p>
+<form id="auth-form" novalidate>
+<div class="fld" id="f-name" hidden><label for="a-name">Full name</label><input class="inp" id="a-name" placeholder="Your name"></div>
+<div class="fld"><label for="a-id">WhatsApp number or email</label><input class="inp" id="a-id" placeholder="07X XXX XXXX"></div>
+<div class="fld"><label for="a-pw">Password</label><input class="inp" id="a-pw" type="password" placeholder="Enter your password"></div>
+<div class="fld" id="f-pw2" hidden><label for="a-pw2">Confirm password</label><input class="inp" id="a-pw2" type="password" placeholder="Repeat your password"></div>
+<button class="btn btn-p" style="width:100%" type="submit" id="auth-btn">LOGIN</button>
+</form>
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:var(--ink2)"><span>Need help? <a data-wa href="#" target="_blank" rel="noopener" style="color:var(--blue2);font-weight:700;text-decoration:underline">Chat on WhatsApp</a></span><a href="#home" style="font-weight:700;text-decoration:underline">Back to home</a></div>
+</div></div>
+</div>
+
+<!-- ============ DASHBOARD VIEW ============ -->
+<div id="view-dash" class="v-dash" hidden>
+<aside class="side">
+<a href="#home" aria-label="Home"><img class="l" src="assets/dynex-logo.png" alt="DYNEX CONFIGZ"></a>
+<nav style="display:flex;flex-direction:column;gap:4px;flex-wrap:wrap">
+<a class="sl on" href="#dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12 12 3l9 9M5 10v10h5v-6h4v6h5V10"/></svg>Overview</a>
+<a class="sl" href="#d-orders" data-scroll="d-orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>My VPN Orders</a>
+<a class="sl" href="#d-usage" data-scroll="d-usage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>Usage Tracking</a>
+<a class="sl" href="#d-sub" data-scroll="d-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/></svg>Subscription</a>
+<a class="sl" data-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 3.5 11.5 8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>WhatsApp Support</a>
+<a class="sl" href="#login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</a>
+</nav>
+<div class="buybox"><b style="font-size:16px;line-height:1.3">Need more data?</b><span style="font-size:13.5px;line-height:1.5;color:#DCE8FF">Pick a new package any time. Plans start from Rs. 100.</span><a href="#buy">BUY VPN</a></div>
+</aside>
+<div class="main">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+<div><h1>Welcome back</h1><p class="sub" style="margin-top:6px">Sample figures are shown until your account is connected to the live system.</p></div>
+<a class="btn btn-p" href="#buy">BUY NEW VPN</a>
+</div>
+<div class="stat-grid">
+<div class="card sc"><small>Active plans</small><b>2</b><span class="sub">Dialog, Airtel</span></div>
+<div class="card sc"><small>Data used</small><b>118 GB</b><span class="sub">of 200 GB</span></div>
+<div class="card sc"><small>Days left</small><b>25</b><span class="sub">Renew soon</span></div>
+<div class="card sc"><small>Status</small><span class="ok" style="align-self:flex-start;margin-top:6px;font-size:15px;padding:8px 14px"><i></i>Active</span><span class="sub">Connection verified</span></div>
+</div>
+<div class="two-col">
+<div class="card pad" id="d-usage" style="flex:1.6 1 480px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="font-size:20px;font-weight:800">Usage tracking</h2><span class="tag">Last 7 days</span></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:30px;margin-top:22px">
+<div class="ring"><svg viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="59 percent used"><circle cx="75" cy="75" r="62" fill="none" stroke="#E3ECFF" stroke-width="14"/><circle id="ring-c" cx="75" cy="75" r="62" fill="none" stroke="#2563FF" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 390" transform="rotate(-90 75 75)" style="transition:stroke-dasharray 1.4s ease"/></svg><div><b style="font-size:32px;letter-spacing:-.03em">59%</b><span class="sub" style="font-size:12px">used</span></div></div>
+<div style="flex:1 1 220px"><div class="sub" style="font-weight:700">Dialog Router Zoom</div><div style="font-size:24px;font-weight:800;letter-spacing:-.02em;margin:2px 0 12px">118 GB <span class="sub" style="font-size:15px;font-weight:600">of 200 GB</span></div><div class="bar"><i style="width:59%;animation:none"></i></div><div class="sub" style="margin-top:8px">82 GB remaining</div></div>
+</div>
+<div class="bars"><div><i style="height:46px"></i>Fri</div><div><i style="height:72px"></i>Sat</div><div><i style="height:58px"></i>Sun</div><div><i style="height:38px"></i>Mon</div><div><i style="height:64px"></i>Tue</div><div><i style="height:50px"></i>Wed</div><div class="last"><i style="height:84px"></i><b style="color:var(--blue2)">Thu</b></div></div>
+</div>
+<div class="card pad" id="d-sub" style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="font-size:20px;font-weight:800">Subscription status</h2><span class="ok"><i></i>Active</span></div>
+<div class="kv"><div><span>Package</span><b>Dialog Router Zoom</b></div><div><span>Plan</span><b>200 GB · 30 days</b></div><div><span>Started</span><b>12 Dec 2026</b></div><div><span>Expires</span><b>11 Jan 2027</b></div></div>
+<div class="sub" style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px"><span>Validity</span><span>25 of 30 days left</span></div><div class="bar"><i style="width:83%;animation:none"></i></div>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:20px"><a class="btn btn-p" href="#buy">RENEW PLAN</a><a class="btn btn-s" data-wa href="#" target="_blank" rel="noopener">GET SETUP HELP</a></div>
+</div>
+</div>
+<div class="card pad" id="d-orders">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px"><h2 style="font-size:20px;font-weight:800">My VPN orders</h2><a href="#buy" style="font-size:14px;font-weight:700;color:var(--blue2);text-decoration:underline">Place a new order</a></div>
+<div class="scroll-x"><table class="tbl"><thead><tr><th>ORDER</th><th>PACKAGE</th><th>ISP</th><th>PLAN</th><th>STATUS</th><th>DATE</th></tr></thead><tbody id="orders-body"></tbody></table></div>
+</div>
+</div>
+</div>
+
+<script>
+/* ===================== CONFIG — edit these ===================== */
+var CONFIG = {
+  whatsapp: '94726039810',                       // main order/support number
+  trackUrl: 'https://dynexconfigz.com/order/status',
+  dataOptions: ['100 GB','200 GB','300 GB','Unlimited'],
+  validityOptions: ['30 days','60 days','90 days'],
+  paymentMethods: ['Bank transfer','eZ Cash / mCash','Other (discuss on WhatsApp)'],
+  // Optional prices in Rs. key = "data|validity", e.g. '100 GB|30 days': 100
+  prices: {}
+};
+var ISPS = [
+  {c:'#D6246E',id:'dialog',name:'Dialog',logo:'assets/isp/dialog.png'},
+  {c:'#1FA64A',id:'mobitel',name:'Mobitel',logo:'assets/isp/mobitel.png'},
+  {c:'#F57C00',id:'hutch',name:'Hutch',logo:'assets/isp/hutch.png'},
+  {c:'#E40000',id:'airtel',name:'Airtel',logo:'assets/isp/airtel.png'}
+];
+var PACKAGES = [
+  {id:'dialog-router-zoom',name:'Dialog Router Zoom',isp:'dialog',type:'free'},
+  {id:'mobitel-router-zoom',name:'Mobitel Router Zoom',isp:'mobitel',type:'free'},
+  {id:'airtel-zoom',name:'Airtel Zoom',isp:'airtel',type:'free'},
+  {id:'airtel-youtube',name:'Airtel YouTube',isp:'airtel',type:'free'},
+  {id:'dialog-tiktok',name:'Dialog TikTok',isp:'dialog',type:'free'},
+  {id:'hutch-social',name:'Hutch Social',isp:'hutch',type:'free'},
+  {id:'airtel-tiktok',name:'Airtel TikTok',isp:'airtel',type:'free'},
+  {id:'hutch-zoom',name:'Hutch Zoom',isp:'hutch',type:'capped',free:true},
+  {id:'dialog-zoom-224',name:'Dialog Zoom 224',isp:'dialog',type:'capped'},
+  {id:'dialog-fun-blaster',name:'Dialog Fun Blaster 197 / 547 / 797',isp:'dialog',type:'capped'},
+  {id:'airtel-social',name:'Airtel Social 148 / 498',isp:'airtel',type:'capped'},
+  {id:'hutch-292',name:'Hutch 292',isp:'hutch',type:'capped'}
+];
+var APPS = [
+  {name:'Canva Pro',price:'750',duration:'3 years',warranty:'3 months',logo:'canva.svg',perks:['Active on your own Gmail','Low price','Warranty included'],stock:'in'},
+  {name:'Gemini Pro',price:'1,990',duration:'12 months',warranty:'60 days',logo:'googlegemini.svg',perks:['Activate on your own Gmail','Low price','Warranty included'],stock:'in'},
+  {name:'YouTube Premium',price:'750',duration:'1 month',warranty:'Full warranty',logo:'youtube.svg',perks:['Activate on your own Gmail','Low price','Warranty included'],stock:'in'},
+  {name:'Crunchyroll',price:'590',duration:'1 month',warranty:'Full warranty',logo:'crunchyroll.svg',perks:['Activate on your own Gmail','Low price','Warranty included'],stock:'in'},
+  {name:'CapCut Pro',price:'690',duration:'1 month',warranty:'Full warranty',letter:'C',perks:['Ready account','1200 credits','2 devices login support'],stock:'in'},
+  {name:'ChatGPT Plus',price:'4,990',duration:'1 month',warranty:'20 days',logo:'openai.svg',perks:['Fully private account','Can share with other people','Warranty included'],stock:'low'},
+  {name:'Gemini Plus',price:'400',duration:'6 months',warranty:'1 month',logo:'googlegemini.svg',perks:['Fully private account','Low price','Warranty included'],stock:'out'},
+  {name:'Krisp AI',price:'790',duration:'1 month',warranty:'Full warranty',letter:'K',perks:['Activate on your own Gmail','Low price','Warranty included'],stock:'in'},
+  {name:'Muse AI',price:'390',duration:'1 billion tokens',warranty:'Full warranty',letter:'M',perks:['Ready account','Low price','Warranty included'],stock:'in'},
+  {name:'Office 365',price:'550',duration:'12 months',warranty:'Full warranty',logo:'microsoftoffice.svg',perks:['Activation link included','Low price','Warranty included'],stock:'low'},
+  {name:'Spotify Premium',price:'990',duration:'3 months',warranty:'1 week',logo:'spotify.svg',perks:['Direct redeem link','Low price','Warranty included'],stock:'in'},
+  {name:'Windows 11 Pro Activation',price:'650',duration:'Lifetime',warranty:'Full warranty',logo:'windows11.svg',perks:['Activation key included','Low price','Warranty included'],stock:'low'}
+];
+var FEATURES = [
+  {t:'Gaming-focused',b:'Configurations tuned for stable, low-latency gaming sessions.',i:'M13 2 3 14h9l-1 8 10-12h-9l1-8z'},
+  {t:'All major ISPs',b:'Dialog, Mobitel, Hutch and Airtel methods, including zoom, social and router packages.',i:'M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01'},
+  {t:'Flexible plans',b:'100GB, 200GB, 300GB or unlimited data with 30, 60 or 90 day validity.',i:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'},
+  {t:'Verified activation',b:'Every payment is checked by our team before your VPN account is created.',i:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4'},
+  {t:'Secure delivery',b:'Your configuration is delivered privately through WhatsApp and a secure, expiring link.',i:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4'},
+  {t:'Friendly support',b:'Real people on WhatsApp to help you set up and stay connected.',i:'M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 3.5 11.5 8.5 8.5 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z'}
+];
+var TEAM = [
+  {n:'Denuka Dimsara Ranathunga',r:'OWNER',w:'94726039810'},
+  {n:'Awishka Sandaruwan',r:'ADMIN',w:'94723588949'},
+  {n:'Adithya Chamuditha',r:'ADMIN',w:'94725361786'}
+];
+var SAMPLE_ORDERS = [
+  ['#DX-1042','Dialog Router Zoom','Dialog','200 GB · 30 days','act','Active','12 Dec 2026'],
+  ['#DX-1031','Airtel TikTok','Airtel','100 GB · 30 days','act','Active','02 Dec 2026'],
+  ['#DX-0987','Hutch Social','Hutch','300 GB · 60 days','exp','Expired','14 Oct 2026']
+];
+
+/* ===================== helpers ===================== */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ispById(id){return ISPS.filter(function(x){return x.id===id})[0]}
+function waLink(text,num){return 'https://wa.me/'+(num||CONFIG.whatsapp)+(text?'?text='+encodeURIComponent(text):'')}
+var HELP='Hello DYNEX CONFIGZ, I need help with a VPN package.';
+
+/* static links */
+$('#cta-wa').href=waLink(HELP);$('#foot-wa').href=waLink();
+$$('[data-wa]').forEach(function(a){a.href=waLink(HELP)});
+$('#track-link').href=CONFIG.trackUrl;
+$('#yr').textContent=new Date().getFullYear();
+
+/* ===================== router ===================== */
+var views={home:$('#view-home'),login:$('#view-login'),dashboard:$('#view-dash')};
+function route(){
+  var h=(location.hash||'#home').slice(1);
+  var v=views[h]?h:'home';
+  Object.keys(views).forEach(function(k){views[k].hidden=(k!==v)});
+  if(v==='home'){
+    if(h!=='home'&&$('#'+h)){setTimeout(function(){$('#'+h).scrollIntoView()},30)}
+    else if(h==='home'){window.scrollTo(0,0)}
+  }else{window.scrollTo(0,0)}
+  if(v==='dashboard'){renderOrders();setTimeout(function(){$('#ring-c').setAttribute('stroke-dasharray','230 390')},80)}
+  else{var rc=$('#ring-c');if(rc)rc.setAttribute('stroke-dasharray','0 390')}
+  $('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+  observeReveal();
+}
+window.addEventListener('hashchange',route);
+$('#burger').addEventListener('click',function(){var o=$('#links').classList.toggle('open');this.setAttribute('aria-expanded',o)});
+$$('[data-scroll]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();$('#'+a.getAttribute('data-scroll')).scrollIntoView({behavior:'smooth'})})});
+
+/* ===================== reveal + counters ===================== */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+function observeReveal(){$$('.rv:not(.in)').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')})}
+function countUp(){
+  var el=$('[data-count]');if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var end=+el.getAttribute('data-count'),t0=null;
+  function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+  el.textContent='0';requestAnimationFrame(step);
+}
+
+/* floating dots */
+(function(){var d=$('#dots'),h='';for(var i=0;i<18;i++){var s=4+Math.random()*10;h+='<i style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(8+Math.random()*10)+'s;animation-delay:-'+(Math.random()*10)+'s"></i>'}d.innerHTML=h})();
+
+
+/* ===================== packages ===================== */
+var pkTab='free',pkIsp='all';
+function renderFilter(){
+  var h='<button type="button" class="fbtn'+(pkIsp==='all'?' on':'')+'" data-f="all">All ISPs</button>';
+  ISPS.forEach(function(i){h+='<button type="button" class="fbtn'+(pkIsp===i.id?' on':'')+'" data-f="'+i.id+'" style="--c:'+i.c+'"><img src="'+i.logo+'" alt="">'+i.name+'</button>'});
+  $('#isp-filter').innerHTML=h;
+  $$('#isp-filter .fbtn').forEach(function(b){b.onclick=function(){pkIsp=b.getAttribute('data-f');renderFilter();renderPackages()}});
+}
+function renderPackages(){
+  var list=PACKAGES.filter(function(p){return p.type===pkTab&&(pkIsp==='all'||p.isp===pkIsp)});
+  $('#pk-grid').innerHTML=list.map(function(p,i){
+    var isp=ispById(p.isp);
+    var tag=p.type==='free'?'No Speed Limit':'Speed Capped';
+    var desc=(p.type==='free'||p.free)?"Unlimited speed on your ISP's package. Choose data and validity.":"Works with the operator's speed-capped package. Choose data and validity.";
+    return '<div class="card pk lift" style="--c:'+isp.c+';--cl:'+isp.c+'55"><div class="pk-top"><div class="isp-chip"><img src="'+isp.logo+'" alt="'+isp.name+'"></div><span class="tag">'+tag+'</span></div><div><h3>'+esc(p.name)+'</h3><p style="margin-top:8px">'+desc+'</p></div><div class="price"><small>From</small><b>Rs. 100</b></div><a class="btn btn-p" href="#buy" data-pick="'+p.id+'">SELECT PACKAGE</a></div>';
+  }).join('');
+  $$('[data-pick]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();pickPackage(a.getAttribute('data-pick'))})});
+}
+$('#tab-free').onclick=function(){pkTab='free';this.classList.add('on');$('#tab-capped').classList.remove('on');renderPackages()};
+$('#tab-capped').onclick=function(){pkTab='capped';this.classList.add('on');$('#tab-free').classList.remove('on');renderPackages()};
+
+/* ===================== order wizard ===================== */
+var order={isp:null,pkg:null,data:CONFIG.dataOptions[1]||CONFIG.dataOptions[0],days:CONFIG.validityOptions[0],pay:CONFIG.paymentMethods[0]};
+var step=1;
+function renderIsp(){
+  $('#isp-grid').innerHTML=ISPS.map(function(i){return '<button type="button" class="isp-btn'+(order.isp===i.id?' on':'')+'" data-isp="'+i.id+'" aria-pressed="'+(order.isp===i.id)+'"><img src="'+i.logo+'" alt="">'+i.name+'</button>'}).join('');
+  $$('[data-isp]').forEach(function(b){b.onclick=function(){order.isp=b.getAttribute('data-isp');order.pkg=null;renderIsp();renderPkgOpts()}});
+}
+function renderPkgOpts(){
+  var box=$('#pkg-opts');
+  if(!order.isp){box.innerHTML='<p class="sub">Select your ISP first.</p>';return}
+  box.innerHTML=PACKAGES.filter(function(p){return p.isp===order.isp}).map(function(p){
+    var free=(p.type==='free'||p.free);
+    return '<button type="button" class="opt'+(order.pkg===p.id?' on':'')+'" data-pkg="'+p.id+'"><b>'+esc(p.name)+'</b><span>'+(p.type==='free'?'No Speed Limit':'Speed Capped')+'</span></button>';
+  }).join('');
+  $$('[data-pkg]').forEach(function(b){b.onclick=function(){order.pkg=b.getAttribute('data-pkg');renderPkgOpts();$('#err1').textContent=''}});
+}
+function renderChoices(id,list,key){
+  $(id).innerHTML=list.map(function(v){return '<button type="button" class="pill-opt'+(order[key]===v?' on':'')+'" data-v="'+esc(v)+'">'+esc(v)+'</button>'}).join('');
+  $$(id+' .pill-opt').forEach(function(b){b.onclick=function(){order[key]=b.getAttribute('data-v');renderChoices(id,list,key)}});
+}
+function pkgObj(){return PACKAGES.filter(function(p){return p.id===order.pkg})[0]}
+function priceText(){var p=CONFIG.prices[order.data+'|'+order.days];return p?('Rs. '+p):'Confirmed by our team on WhatsApp'}
+function goStep(n){
+  step=n;
+  $$('.panel').forEach(function(p){p.classList.toggle('on',+p.getAttribute('data-step')===n)});
+  $$('#stepper .st').forEach(function(s,i){s.classList.toggle('on',i+1===n);s.classList.toggle('done',i+1<n)});
+  $('#stepper').style.display=(n===5)?'none':'';
+  if(n===4)renderReview();
+}
+function renderReview(){
+  var p=pkgObj(),isp=ispById(order.isp);
+  var rows=[['ISP',isp.name],['Package',p.name],['Data',order.data],['Validity',order.days],['Payment method',order.pay],['Price',priceText()],['Name',$('#o-name').value.trim()],['WhatsApp',$('#o-wa').value.trim()]];
+  var note=$('#o-note').value.trim();if(note)rows.push(['Note',note]);
+  $('#review').innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>'}).join('');
+}
+function validate(n){
+  if(n===1){if(!order.isp||!order.pkg){$('#err1').textContent='Please choose your ISP and a VPN package.';return false}}
+  if(n===3){var nm=$('#o-name').value.trim(),w=$('#o-wa').value.replace(/\D/g,'');
+    if(nm.length<2){$('#err3').textContent='Please enter your name.';return false}
+    if(w.length<9){$('#err3').textContent='Please enter a valid WhatsApp number.';return false}
+    $('#err3').textContent=''}
+  return true;
+}
+$$('[data-next]').forEach(function(b){b.onclick=function(){if(validate(step)){goStep(step+1);$('#order-card').scrollIntoView({behavior:'smooth',block:'start'})}}});
+$$('[data-back]').forEach(function(b){b.onclick=function(){goStep(step-1)}});
+function pickPackage(id){var p=PACKAGES.filter(function(x){return x.id===id})[0];order.isp=p.isp;order.pkg=p.id;renderIsp();renderPkgOpts();goStep(2);$('#buy').scrollIntoView({behavior:'smooth'})}
+function getOrders(){try{return JSON.parse(localStorage.getItem('dx_orders')||'[]')}catch(e){return []}}
+function saveOrder(o){try{var l=getOrders();l.unshift(o);localStorage.setItem('dx_orders',JSON.stringify(l.slice(0,20)))}catch(e){}}
+$('#place').onclick=function(){
+  var p=pkgObj(),isp=ispById(order.isp);
+  var ref='DX-'+String(Date.now()).slice(-6);
+  var msg='DYNEX CONFIGZ — VPN ORDER\n\nRef: '+ref+'\nISP: '+isp.name+'\nPackage: '+p.name+'\nData: '+order.data+'\nValidity: '+order.days+'\nPayment: '+order.pay+'\nName: '+$('#o-name').value.trim()+'\nWhatsApp: '+$('#o-wa').value.trim()+($('#o-note').value.trim()?'\nNote: '+$('#o-note').value.trim():'')+'\n\nHello, I would like to place this VPN order.';
+  var d=new Date();
+  saveOrder({ref:'#'+ref,pkg:p.name,isp:isp.name,plan:order.data+' · '+order.days,date:d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()});
+  $('#refbox').textContent=ref;$('#wa-send').href=waLink(msg);goStep(5);
+};
+$('#new-order').onclick=function(){order.isp=null;order.pkg=null;['#o-name','#o-wa','#o-note'].forEach(function(s){$(s).value=''});renderIsp();renderPkgOpts();goStep(1)};
+
+/* ===================== features / apps / team ===================== */
+$('#ft-grid').innerHTML=FEATURES.map(function(f,i){return '<div class="card ft lift rv d'+(i%3)+'"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B4DDB" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+f.i+'"/></svg></div><div><h3>'+f.t+'</h3><p>'+f.b+'</p></div></div>'}).join('');
+$('#app-grid').innerHTML=APPS.map(function(a,i){
+  var lg=a.logo?'<div class="alogo"><img src="assets/apps/'+a.logo+'" alt="'+esc(a.name)+' logo"></div>':'<div class="alogo letter" aria-hidden="true">'+a.letter+'</div>';
+  var st={in:['in','In stock'],low:['low','Only a few left'],out:['out','Out of stock']}[a.stock];
+  var msg='DYNEX CONFIGZ — PREMIUM APP ORDER\n\nApp: '+a.name+'\nPrice: Rs. '+a.price+'\nDuration: '+a.duration+'\nWarranty: '+a.warranty+'\n\nHello, I would like to order this premium app service.';
+  var btn=a.stock==='out'?'<span class="btn btn-s" style="opacity:.5;cursor:not-allowed">OUT OF STOCK</span>':'<a class="btn btn-p" href="'+waLink(msg)+'" target="_blank" rel="noopener">ORDER</a>';
+  return '<div class="card app lift rv d'+(i%3)+'"><div class="app-top">'+lg+'<span class="stock '+st[0]+'">'+st[1]+'</span></div><h3>'+esc(a.name)+'</h3><div class="meta"><span>Duration: <b>'+esc(a.duration)+'</b></span><span>Warranty: <b>'+esc(a.warranty)+'</b></span></div><ul class="perks">'+a.perks.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul><div class="app-bot"><b>Rs. '+a.price+'</b>'+btn+'</div></div>';
+}).join('');
+$('#team-grid').innerHTML=TEAM.map(function(t,i){return '<div class="card tm lift rv d'+i+'"><div class="av">'+t.n[0]+'</div><div><b>'+t.n+'</b><small>'+t.r+'</small><a href="'+waLink('',t.w)+'" target="_blank" rel="noopener">WhatsApp</a></div></div>'}).join('');
+
+/* ===================== login ===================== */
+var reg=false;
+function setAuth(r){reg=r;$('#lt-login').classList.toggle('on',!r);$('#lt-reg').classList.toggle('on',r);$('#f-name').hidden=!r;$('#f-pw2').hidden=!r;$('#l-h').textContent=r?'Create your account':'Welcome back';$('#l-s').textContent=r?'Register to track your VPN orders and usage in one place.':'Log in to view your orders and usage.';$('#auth-btn').textContent=r?'CREATE ACCOUNT':'LOGIN'}
+$('#lt-login').onclick=function(){setAuth(false)};$('#lt-reg').onclick=function(){setAuth(true)};
+$('#auth-form').addEventListener('submit',function(e){e.preventDefault();location.hash='#dashboard'});
+
+/* ===================== dashboard ===================== */
+function renderOrders(){
+  var rows=getOrders().map(function(o){return [o.ref,o.pkg,o.isp,o.plan,'pen','Pending payment',o.date]}).concat(SAMPLE_ORDERS);
+  $('#orders-body').innerHTML=rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td><span class="badge b-'+r[4]+'">'+r[5]+'</span></td><td>'+esc(r[6])+'</td></tr>'}).join('');
+}
+
+
+/* ===================== v2 effects ===================== */
+$('#wa-float').href=waLink('Hello DYNEX CONFIGZ, I need help with a VPN package.');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){
+  var el=$('#typed');if(!el||reduce)return;
+  var words=['Internet Connected','Unlimited Speed','Gaming Ready','Internet Connected','Lag Free Gaming'];
+  var wi=0,ci=words[0].length,del=true;
+  function tick(){
+    if(del){ci--;el.textContent=words[wi].slice(0,ci);if(ci<=0){del=false;wi=(wi+1)%words.length;setTimeout(tick,350);return}setTimeout(tick,38)}
+    else{ci++;el.textContent=words[wi].slice(0,ci);if(ci>=words[wi].length){del=true;setTimeout(tick,wi===0?2600:1700);return}setTimeout(tick,75)}
+  }
+  setTimeout(tick,2200);
+})();
+window.addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;$('#progress').style.width=(m>0?h.scrollTop/m*100:0)+'%'},{passive:true});
+(function(){
+  var v=$('.visual'),t=$('.tilt');if(!v||!t||reduce)return;
+  v.addEventListener('pointermove',function(e){var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--ry',(x*16)+'deg');t.style.setProperty('--rx',(-y*16)+'deg')});
+  v.addEventListener('pointerleave',function(){t.style.setProperty('--ry','0deg');t.style.setProperty('--rx','0deg')});
+})();
+['#pk-grid','#app-grid'].forEach(function(id){
+  var g=$(id);if(!g)return;
+  g.addEventListener('pointermove',function(e){var c=e.target.closest('.pk,.app');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+});
+
+/* ===================== init ===================== */
+renderFilter();renderPackages();renderIsp();renderPkgOpts();
+renderChoices('#data-opts',CONFIG.dataOptions,'data');renderChoices('#days-opts',CONFIG.validityOptions,'days');renderChoices('#pay-opts',CONFIG.paymentMethods,'pay');
+route();countUp();
+</script>
+</body>
+</html>
